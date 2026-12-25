@@ -15,10 +15,13 @@
         })();
     </script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="Rayaji Studio — Solusi IT Terpadu: Dari Coding, AI Bot, Website & Portofolio, Tugas Kuliah TI, hingga Instalasi CCTV & Jaringan Access Point (AP).">
+    <meta name="description" content="{{ $pageDescription ?? 'Rayaji Studio — Solusi IT Terpadu: Dari Coding, AI Bot, Website & Portofolio, Tugas Kuliah TI, hingga Instalasi CCTV & Jaringan Access Point (AP).' }}">
     <meta name="theme-color" content="#0E1C36">
     <link rel="icon" type="image/png" href="/brand/logo/clean_logo">
-    <title>Rayaji Studio — Solusi IT Terpadu: Coding, AI Bot &amp; Jaringan</title>
+    @if (empty($profile['activeProject']))
+    <link rel="preload" as="image" href="/images/hero-isometric.webp" type="image/webp" fetchpriority="high">
+    @endif
+    <title>{{ $pageTitle ?? 'Rayaji Studio — Solusi IT Terpadu: Coding, AI Bot & Jaringan' }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-page text-ink selection:bg-sky-soft selection:text-ink antialiased">

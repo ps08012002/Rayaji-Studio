@@ -18,10 +18,10 @@ const emit = defineEmits(['open-consult', 'toggle-theme']);
 const mobileOpen = ref(false);
 
 const navLinks = [
-    { label: 'Layanan', href: '#layanan' },
-    { label: 'Portofolio', href: '#portofolio' },
-    { label: 'Testimoni', href: '#testimoni' },
-    { label: 'Alur Kerja', href: '#alur' },
+    { label: 'Layanan', href: '/#layanan' },
+    { label: 'Portofolio', href: '/#portofolio' },
+    { label: 'Testimoni', href: '/#testimoni' },
+    { label: 'Alur Kerja', href: '/#alur' },
 ];
 
 const closeMenu = () => {
@@ -42,7 +42,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
     <header class="sticky top-0 z-40 border-b border-border-soft bg-page/90 backdrop-blur-md">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <!-- Adaptive Logo Lockup (dark navy logo in light mode, crisp white logo in dark mode) -->
-            <a href="#top" class="flex shrink-0 items-center gap-2.5 text-ink">
+            <a href="/" class="flex shrink-0 items-center gap-2.5 text-ink">
                 <img
                     :src="brand.logos.clean"
                     alt="Logo Rayaji Studio"

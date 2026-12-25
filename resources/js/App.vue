@@ -1,16 +1,17 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { Phone, MessageCircle, Send } from 'lucide-vue-next';
 import { useTheme } from './composables/useTheme';
 import Navbar from './components/Navbar.vue';
 import HeroWorkspace from './components/HeroWorkspace.vue';
 import ServicesSection from './components/ServicesSection.vue';
 import PortfolioSection from './components/PortfolioSection.vue';
+import PortfolioDetailPage from './components/PortfolioDetailPage.vue';
 import TestimonialsSection from './components/TestimonialsSection.vue';
 import WorkflowSection from './components/WorkflowSection.vue';
 import ConsultationModal from './components/ConsultationModal.vue';
 
-defineProps({
+const props = defineProps({
     profile: {
         type: Object,
         required: true,
@@ -22,6 +23,13 @@ const { resolvedTheme, toggleTheme } = useTheme();
 const consultModalRef = ref(null);
 const selectedService = ref('');
 const selectedBrief = ref('');
+
+const activeProject = computed(() => props.profile.activeProject || null);
+
+const otherProjects = computed(() => {
+    if (!activeProject.value) return [];
+    return (props.profile.portfolio || []).filter((item) => item.id !== activeProject.value.id);
+});
 
 const openConsult = (service = '', brief = '') => {
     selectedService.value = service;
@@ -48,24 +56,33 @@ const handleInquireProject = (projectTitle) => {
         />
 
         <main id="main-content">
-            <HeroWorkspace
-                :brand="profile.brand"
-                @open-consult="openConsult()"
-            />
-
-            <ServicesSection
-                :services="profile.services"
-                @select-service="handleSelectService"
-            />
-
-            <PortfolioSection
-                :items="profile.portfolio"
+            <PortfolioDetailPage
+                v-if="activeProject"
+                :project="activeProject"
+                :other-projects="otherProjects"
                 @inquire-project="handleInquireProject"
             />
 
-            <TestimonialsSection :testimonials="profile.testimonials" />
+            <template v-else>
+                <HeroWorkspace
+                    :brand="profile.brand"
+                    @open-consult="openConsult()"
+                />
 
-            <WorkflowSection :workflow="profile.workflow" />
+                <ServicesSection
+                    :services="profile.services"
+                    @select-service="handleSelectService"
+                />
+
+                <PortfolioSection
+                    :items="profile.portfolio"
+                    @inquire-project="handleInquireProject"
+                />
+
+                <TestimonialsSection :testimonials="profile.testimonials" />
+
+                <WorkflowSection :workflow="profile.workflow" />
+            </template>
         </main>
 
         <!-- Deep Midnight Navy Footer -->
@@ -74,7 +91,7 @@ const handleInquireProject = (projectTitle) => {
                 <div class="flex flex-col items-start justify-between gap-7 md:flex-row md:items-center md:gap-8">
                     <!-- Left: White + Sky Logo + Tagline -->
                     <div class="max-w-xs">
-                        <a href="#top" class="flex items-center gap-2.5 text-white">
+                        <a href="/" class="flex items-center gap-2.5 text-white">
                             <img
                                 :src="profile.brand.logos.cleanLight"
                                 alt="Logo Rayaji Studio"
@@ -96,10 +113,10 @@ const handleInquireProject = (projectTitle) => {
 
                     <!-- Center: Footer Navigation -->
                     <nav aria-label="Navigasi footer" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-300">
-                        <a href="#layanan" class="py-1 transition-colors hover:text-white">Layanan</a>
-                        <a href="#portofolio" class="py-1 transition-colors hover:text-white">Portofolio</a>
-                        <a href="#testimoni" class="py-1 transition-colors hover:text-white">Testimoni</a>
-                        <a href="#alur" class="py-1 transition-colors hover:text-white">Alur Kerja</a>
+                        <a href="/#layanan" class="py-1 transition-colors hover:text-white">Layanan</a>
+                        <a href="/#portofolio" class="py-1 transition-colors hover:text-white">Portofolio</a>
+                        <a href="/#testimoni" class="py-1 transition-colors hover:text-white">Testimoni</a>
+                        <a href="/#alur" class="py-1 transition-colors hover:text-white">Alur Kerja</a>
                     </nav>
 
                     <!-- Right: Hubungi Kami Pill Button -->

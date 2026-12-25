@@ -286,24 +286,9 @@ Setelah itu jalankan migrasi:
 php artisan migrate --force
 ```
 
-### 9. Unggah Aset Logo Privat (`storage/app/private/logo/`)
+### 9. Atur Hak Akses (Permissions) & Optimasi Laravel
 
-> **Penting:** Folder `storage/app/private/` tidak ikut masuk ke Git (`.gitignore`). Tanpa berkas logo ini, endpoint `/brand/logo/{variant}` akan mengembalikan 404.
-
-Buat direktori tujuan di VPS:
-
-```bash
-mkdir -p /var/www/rayaji-studio/storage/app/private/logo
-```
-
-Lalu unggah 4 berkas logo (`clean_logo.png`, `clean_logo_light.png`, `full_logo.png`, `text_logo.png`) dari komputer lokal Anda menggunakan `scp` (atau SFTP seperti FileZilla/WinSCP):
-
-```bash
-# Jalankan dari komputer lokal di direktori proyek Rayaji Studio
-scp storage/app/private/logo/*.png root@IP_VPS_ANDA:/var/www/rayaji-studio/storage/app/private/logo/
-```
-
-### 10. Atur Hak Akses (Permissions) & Optimasi Laravel
+> **Catatan:** Seluruh aset gambar WebP (`public/images/`) dan logo brand (`storage/app/private/logo/clean_logo.png` & `clean_logo_light.png`) sudah ikut tersimpan di dalam repository, sehingga langsung tersedia setelah `git clone`.
 
 Atur kepemilikan ke user web server (`www-data`) agar Laravel dapat menulis log, cache, session, serta database SQLite:
 
@@ -352,6 +337,12 @@ server {
 
     location = /favicon.ico { access_log off; log_not_found off; }
     location = /robots.txt  { access_log off; log_not_found off; }
+
+    location ~* \.(?:webp|png|jpe?g|svg|ico|woff2?|css|js)$ {
+        expires 1y;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        access_log off;
+    }
 
     error_page 404 /index.php;
 

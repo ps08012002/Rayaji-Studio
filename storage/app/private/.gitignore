@@ -1,2 +1,5 @@
 *
 !.gitignore
+!logo/
+!logo/clean_logo.png
+!logo/clean_logo_light.png

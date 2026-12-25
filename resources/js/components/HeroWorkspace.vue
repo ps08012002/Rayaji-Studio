@@ -64,11 +64,19 @@ const emit = defineEmits(['open-consult']);
                         <img
                             :src="brand.heroImage"
                             alt="Ilustrasi isometrik layanan Rayaji Studio: Laptop coding, AI Bot, CCTV, dan jaringan Access Point"
+                            width="960"
+                            height="640"
+                            fetchpriority="high"
+                            decoding="async"
                             class="theme-light-only mx-auto w-full object-contain mix-blend-multiply lg:-my-4 lg:w-[110%] lg:max-w-none"
                         >
                         <img
                             :src="brand.heroImageDark"
                             alt="Ilustrasi isometrik layanan Rayaji Studio: Laptop coding, AI Bot, CCTV, dan jaringan Access Point"
+                            width="960"
+                            height="640"
+                            fetchpriority="high"
+                            decoding="async"
                             class="theme-dark-only hero-dark-blend mx-auto w-full object-contain mix-blend-lighten lg:-my-6 lg:w-[112%] lg:max-w-none"
                         >
                     </div>
